@@ -81,9 +81,9 @@ test("renders listing details and one button per real, still-open availability s
   const slotButtons = document.querySelectorAll(".slot-btn");
   // lst_343432 has 2 real availability_slots, but frontend/data/bookings.json
   // seeds a real, live demo booking (bkg_900001) on one of them
-  // (2026-10-03T15:00:00Z) -- that slot must not render as bookable here.
+  // (2027-10-03T15:00:00Z) -- that slot must not render as bookable here.
   assert.equal(slotButtons.length, 1, "expected the already-booked demo slot to be hidden, leaving 1 open");
-  assert.equal(slotButtons[0].dataset.slot, "2026-09-30T15:00:00Z");
+  assert.equal(slotButtons[0].dataset.slot, "2027-09-30T15:00:00Z");
   const bookBtn = document.getElementById("book-btn");
   assert.equal(bookBtn.disabled, true, "nothing selected yet, so booking should start disabled");
 });
@@ -92,8 +92,8 @@ test("hides a slot that's already claimed by a non-draft booking, leaving the ot
   setupDom(JSDOM, LISTING_HTML, { url: `http://localhost/listing.html?id=${BOOKABLE_LISTING_ID}` });
   signIn();
   installFetchStub();
-  // lst_343432's two real availability_slots are 2026-10-03T15:00:00Z and
-  // 2026-09-30T15:00:00Z (see this file's BOOKABLE_LISTING_ID comment) --
+  // lst_343432's two real availability_slots are 2027-10-03T15:00:00Z and
+  // 2027-09-30T15:00:00Z (see this file's BOOKABLE_LISTING_ID comment) --
   // claim the first with someone else's pending booking before the page
   // ever loads.
   localStorage.setItem(
@@ -106,7 +106,7 @@ test("hides a slot that's already claimed by a non-draft booking, leaving the ot
         booking_status: "pending",
         total_cost: 90,
         rating: null,
-        scheduled_slot: "2026-10-03T15:00:00Z",
+        scheduled_slot: "2027-10-03T15:00:00Z",
       },
     ])
   );
@@ -116,7 +116,7 @@ test("hides a slot that's already claimed by a non-draft booking, leaving the ot
 
   const slotButtons = document.querySelectorAll(".slot-btn");
   assert.equal(slotButtons.length, 1, "expected the already-booked slot to be hidden");
-  assert.equal(slotButtons[0].dataset.slot, "2026-09-30T15:00:00Z", "expected the still-open slot to remain bookable");
+  assert.equal(slotButtons[0].dataset.slot, "2027-09-30T15:00:00Z", "expected the still-open slot to remain bookable");
 });
 
 test("shows 'No listing specified' when the id query param is missing", async () => {
