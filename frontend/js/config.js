@@ -5,7 +5,12 @@
 //
 // Leave both blank to run in local demo mode against the sample data in
 // frontend/data/ instead of a real Supabase project.
+//
+// 2026-12-08: the team's shared Supabase project (bikimbnqtvbqzprfgzfj) no
+// longer answers, so both values are blank again and the live demo runs in
+// local demo mode. To reconnect, put that project's URL and publishable key
+// back here.
 window.APP_CONFIG = {
-  SUPABASE_URL: "https://bikimbnqtvbqzprfgzfj.supabase.co",
-  SUPABASE_ANON_KEY: "sb_publishable_C5VQy9h0OV5LSSCsKqoneQ_R3RaN59S",
+  SUPABASE_URL: "",
+  SUPABASE_ANON_KEY: "",
 };
