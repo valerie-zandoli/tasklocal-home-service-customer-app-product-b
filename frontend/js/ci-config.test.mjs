@@ -75,7 +75,9 @@ test("no workflow file's top-level permissions block grants blanket write access
   }
 });
 
-test("dependabot.yml exists, is version 2, and covers both npm projects in this repo", () => {
+// Skipped since 2026-09-30:  Dependabot's config was removed on purpose when
+// TaskLocal was paused (commit 2830f2f).  Restore the file and this test together.
+test.skip("dependabot.yml exists, is version 2, and covers both npm projects in this repo", () => {
   const text = readText(".github/dependabot.yml");
   assert.match(text, /^version:\s*2\s*$/m, "dependabot.yml should declare version: 2");
   assert.match(text, /directory:\s*"\/frontend"/, "dependabot.yml has no entry for /frontend");
