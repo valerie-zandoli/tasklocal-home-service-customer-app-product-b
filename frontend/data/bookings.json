@@ -528,7 +528,7 @@
     "booking_status": "pending",
     "total_cost": 93.54,
     "rating": null,
-    "scheduled_slot": "2026-10-03T15:00:00Z"
+    "scheduled_slot": "2027-10-03T15:00:00Z"
   },
   {
     "booking_id": "bkg_900002",
@@ -537,7 +537,7 @@
     "booking_status": "confirmed",
     "total_cost": 60.58,
     "rating": null,
-    "scheduled_slot": "2026-10-05T11:00:00Z"
+    "scheduled_slot": "2027-10-05T11:00:00Z"
   },
   {
     "booking_id": "bkg_900003",
@@ -546,7 +546,7 @@
     "booking_status": "completed",
     "total_cost": 69.96,
     "rating": null,
-    "scheduled_slot": "2026-08-28T13:00:00Z"
+    "scheduled_slot": "2027-08-28T13:00:00Z"
   },
   {
     "booking_id": "bkg_900004",
@@ -555,7 +555,7 @@
     "booking_status": "confirmed",
     "total_cost": 44.52,
     "rating": null,
-    "scheduled_slot": "2026-09-08T09:00:00Z"
+    "scheduled_slot": "2027-09-08T09:00:00Z"
   },
   {
     "booking_id": "bkg_900005",
@@ -564,7 +564,7 @@
     "booking_status": "completed",
     "total_cost": 106.44,
     "rating": null,
-    "scheduled_slot": "2026-08-20T15:00:00Z"
+    "scheduled_slot": "2027-08-20T15:00:00Z"
   },
   {
     "booking_id": "bkg_900006",
@@ -573,7 +573,7 @@
     "booking_status": "pending",
     "total_cost": 44.88,
     "rating": null,
-    "scheduled_slot": "2026-10-11T11:00:00Z"
+    "scheduled_slot": "2027-10-11T11:00:00Z"
   },
   {
     "booking_id": "bkg_900007",
@@ -582,7 +582,7 @@
     "booking_status": "confirmed",
     "total_cost": 27.8,
     "rating": null,
-    "scheduled_slot": "2026-10-02T09:00:00Z"
+    "scheduled_slot": "2027-10-02T09:00:00Z"
   },
   {
     "booking_id": "bkg_900008",
@@ -591,7 +591,7 @@
     "booking_status": "completed",
     "total_cost": 145.98,
     "rating": null,
-    "scheduled_slot": "2026-09-15T15:00:00Z"
+    "scheduled_slot": "2027-09-15T15:00:00Z"
   },
   {
     "booking_id": "bkg_900009",
@@ -600,7 +600,7 @@
     "booking_status": "pending",
     "total_cost": 87.54,
     "rating": null,
-    "scheduled_slot": "2026-09-02T13:00:00Z"
+    "scheduled_slot": "2027-09-02T13:00:00Z"
   },
   {
     "booking_id": "bkg_900010",
@@ -609,6 +609,6 @@
     "booking_status": "confirmed",
     "total_cost": 167.45,
     "rating": null,
-    "scheduled_slot": "2026-09-20T13:00:00Z"
+    "scheduled_slot": "2027-09-20T13:00:00Z"
   }
 ]
