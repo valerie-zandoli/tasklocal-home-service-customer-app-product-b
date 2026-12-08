@@ -2,6 +2,14 @@
 
 Milestone-level summary, not a commit-by-commit mirror — `git log` already is that. Grouped by working session; each entry names the theme, not every individual commit.
 
+## 2026-12-08 — Live demo switched to demo mode while the project is paused
+
+- The team's shared Supabase project no longer resolves, so the live demo could not log anyone in. `frontend/js/config.js` is blank again, which runs the app's built-in demo mode on the sample data in `frontend/data/` (pull request #10).
+- Every sample availability slot had passed, so all slot and booking timestamps moved 365 days later (September to October 2027), in the JSON data, its CSV mirror and the listing-page tests.
+- The Dependabot config test is skipped while the project is paused; the config itself was removed on 2026-09-30.
+- Unit tests:  144 total, 143 pass, 1 skipped (5 had been failing).
+- Deployed by hand (`vercel pull`, `vercel build --prod`, `vercel deploy --prebuilt --prod`), because every GitHub Actions workflow has been switched off since the pause. No workflow, schedule or Dependabot setting was turned back on.
+
 ## 2026-09-05 — Fifth round of fresh-eyes review, chasing two consecutive clean passes
 
 - **Found and fixed a real live bug**: the branded 404 page never actually loaded in production, despite being built, tested, and changelogged the day before. `vercel.json`'s error route pointed `dest` at `/404` (no file extension) — Vercel served its own generic error page instead of `frontend/404.html`, silently, since a status-code-only check can't tell "right status, wrong body" apart from correct. Fixed the route, gave `404.html` a stable id, and added the missing response-body check (plus `/signup` coverage) to `scripts/smoke-test-deployment.sh` so this class of bug can't silently recur.
@@ -10,7 +18,7 @@ Milestone-level summary, not a commit-by-commit mirror — `git log` already is 
 - One more instance of the recurring seed-availability-slot-aging bug, caught by the daily scheduled check and fixed same-day (see 2026-09-04's entry for the earlier instances of this same class).
 - Several rounds of doc-accuracy fixes as this and the prior day's fixes kept shifting the real numbers out from under the prose describing them — README's total-test-count claim moved 191 → 193 → 197 → 198 over two days purely from tests being added elsewhere, a live demonstration of why an independent review process is worth running repeatedly rather than once: `cleanup-deployments.sh`'s schedule claim, `known-issues.test.mjs`'s stale description of the (by-then-fixed) `safety_team` issue, and this file itself missing an entry for a day's work — twice — were all doc drift, not code defects.
 - Test suite: 144 → 144 unit tests (unchanged; the day's new tests were all Tier 2, live-database checks), 198 total across all three tiers (144 + 20 + 34).
-- **A second review round caught something more serious**: the `created_at` trigger fix above had been committed and its live test was passing in this repo's own CI, but the migration itself was never actually run against the shared database — a genuine "the code is right but production still has the bug" gap, not a doc mismatch. Found live (a real backdate PATCH succeeded when it should have been rejected), applied, and re-verified (21/21 Tier 2 tests passing against production). Same review found `backend/seed_demo_bookings.sql` had likewise never been run live — one demo account (Morgan Reyes) had zero bookings, contradicting the login screen's "all four pre-loaded" claim. Applied; all four accounts now have real, varied booking history.
+- **A second review round caught something more serious**: the `created_at` trigger fix above had been committed and its live test was passing in this repo's own CI, but the migration itself was never actually run against the shared database — a genuine "the code is right but production still has the bug" gap, not a doc mismatch. Found live (a real backdate PATCH succeeded when it should have been rejected), applied, and re-verified (all 20 Tier 2 tests passing against production; this entry first said 21/21, corrected 2026-12-08 after a recount at this commit:  16 RLS, 4 concurrency, 0 known-issues). Same review found `backend/seed_demo_bookings.sql` had likewise never been run live — one demo account (Morgan Reyes) had zero bookings, contradicting the login screen's "all four pre-loaded" claim. Applied; all four accounts now have real, varied booking history.
 
 ## 2026-09-04 — Self-service sign-up, closing the live safety_team exposure, four fresh-eyes fix rounds
 
