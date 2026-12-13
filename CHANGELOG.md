@@ -2,6 +2,14 @@
 
 Milestone-level summary, not a commit-by-commit mirror — `git log` already is that. Grouped by working session; each entry names the theme, not every individual commit.
 
+## 2026-12-13 — Every listing opens offline
+
+- Offline, a listing page opened only if that exact listing had loaded online before, because the service worker looked for a saved copy under the full address, `?id=` included. A failed page load now ignores the `?id=` part, so the precached `listing.html` serves every listing (`frontend/sw.js`). Other requests keep the exact match.
+- Checked on a local copy with the server stopped:  0 of 55 listings opened offline before the change and 55 of 55 after; a listing never opened online was booked offline in demo mode and appeared in My Bookings.
+- New `frontend/js/sw.test.mjs` (2 tests) loads the real `sw.js` with the network failing; its first test fails on the old `sw.js`.
+- Unit tests:  146 total, 145 pass, 1 skipped.  All tiers:  200 (146 + 20 + 34).
+- Not deployed yet:  every GitHub Actions workflow is still switched off, so merging does not publish the live demo. No workflow, schedule or Dependabot setting was turned back on.
+
 ## 2026-12-08 — Live demo switched to demo mode while the project is paused
 
 - The team's shared Supabase project no longer resolves, so the live demo could not log anyone in. `frontend/js/config.js` is blank again, which runs the app's built-in demo mode on the sample data in `frontend/data/` (pull request #10).
