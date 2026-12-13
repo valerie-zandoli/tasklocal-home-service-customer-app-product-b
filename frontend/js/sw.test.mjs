@@ -25,7 +25,8 @@ function loadWorker({ saved = [], network = () => Promise.reject(new TypeError("
     keys: async () => [],
     delete: async () => true,
     match: async (req, options = {}) => {
-      const want = options.ignoreSearch ? withoutQuery(req.url) : req.url;
+      const url = typeof req === "string" ? abs(req) : req.url;
+      const want = options.ignoreSearch ? withoutQuery(url) : url;
       const hit = entries.find(([href]) => (options.ignoreSearch ? withoutQuery(href) : href) === want);
       return hit ? hit[1] : undefined;
     },
@@ -66,6 +67,16 @@ test("offline, an exact saved copy of a page wins over one saved under another q
   assert.equal(await answer(listeners, "listing.html?id=lst_343432", "navigate"), "LATER exact copy");
 });
 
+test("offline, the live host's short page addresses fall back to the page saved under its .html name", async () => {
+  const { listeners } = loadWorker({
+    saved: [["index.html", "SAVED index.html"], ["listings.html", "SAVED listings.html"], ["listing.html", "SAVED listing.html"]],
+  });
+  assert.equal(await answer(listeners, "/", "navigate"), "SAVED index.html");
+  assert.equal(await answer(listeners, "/listings", "navigate"), "SAVED listings.html");
+  assert.equal(await answer(listeners, "/listing?id=lst_343432", "navigate"), "SAVED listing.html");
+  assert.equal(await answer(listeners, "/listings", "cors"), undefined, "only page loads get this fallback");
+});
+
 test("offline, a saved script or data file is still served when it is not a page load", async () => {
   const { listeners } = loadWorker({ saved: [["js/api.js", "SAVED api.js"]] });
   assert.equal(await answer(listeners, "js/api.js", "cors"), "SAVED api.js");
@@ -81,7 +92,7 @@ test("install saves a redirected page as a fresh copy without the redirect mark"
     ok: true,
     status: 200,
     statusText: "OK",
-    headers: new Headers({ "content-type": "text/html" }),
+    headers: new Headers({ "content-type": "text/html", "content-security-policy": "default-src 'self'" }),
     redirected: String(path).endsWith(".html"), // the live host sends page.html -> page
     blob: async () => new Blob(["<p>" + path + "</p>"]),
   });
@@ -89,6 +100,8 @@ test("install saves a redirected page as a fresh copy without the redirect mark"
   await install(listeners);
   const login = entries.find(([href]) => href === abs("login.html"))[1];
   assert.equal(login.redirected, false);
+  assert.equal(login.status, 200);
+  assert.equal(login.headers.get("content-security-policy"), "default-src 'self'", "security headers are kept");
   assert.equal(await login.text(), "<p>login.html</p>");
   assert.equal(entries.some(([href]) => href === abs("404.html")), false, "404.html is not saved");
 });
