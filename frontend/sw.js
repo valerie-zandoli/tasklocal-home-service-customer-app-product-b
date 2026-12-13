@@ -3,11 +3,15 @@
 // guarantee either without a service worker present.
 //
 // Network-first with a cache fallback: always tries the network so data
-// stays fresh, and only serves the last-cached copy when that fails (no
-// network, or offline). Bump CACHE_NAME when the app shell's file list
+// stays fresh, and only serves a saved copy when that fails (no network,
+// or offline). A page load with no exact saved copy falls back to the same
+// page saved under any query string, or under its .html name (see
+// pageFallback). On the live host every page.html load is redirected, so
+// the saved .html copies refresh only when the worker reinstalls: change
+// this file (bump CACHE_NAME) on any deploy that changes an HTML page. Bump CACHE_NAME when the app shell's file list
 // below changes, so clients pick up the new set instead of serving a stale
 // mix of old and new files.
-const CACHE_NAME = "tasklocal-shell-v4";
+const CACHE_NAME = "tasklocal-shell-v5";
 
 const APP_SHELL = [
   "index.html",
@@ -16,7 +20,9 @@ const APP_SHELL = [
   "listings.html",
   "listing.html",
   "bookings.html",
-  "404.html",
+  // 404.html deliberately excluded: the live host (vercel.json) answers it
+  // with a 404 status, which failed the whole install from 2026-09-05 on,
+  // and the fetch handler below never serves it.
   "css/styles.css",
   "js/config.js",
   "js/register-sw.js",
@@ -47,9 +53,22 @@ const APP_SHELL = [
 ];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)));
+  event.waitUntil(caches.open(CACHE_NAME).then((cache) => Promise.all(APP_SHELL.map((path) => precache(cache, path)))));
   self.skipWaiting();
 });
+
+// The live host (vercel.json) redirects "page.html" to "page", and a page
+// load refuses a saved response marked as redirected. So each file is saved
+// under its own path as a fresh copy without that mark. As with
+// cache.addAll, the install still fails if any file cannot be fetched.
+async function precache(cache, path) {
+  const res = await fetch(path);
+  if (!res.ok) throw new Error(`Could not save ${path} for offline use (HTTP ${res.status})`);
+  const copy = res.redirected
+    ? new Response(await res.blob(), { status: res.status, statusText: res.statusText, headers: res.headers })
+    : res;
+  await cache.put(path, copy);
+}
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
@@ -82,6 +101,23 @@ self.addEventListener("fetch", (event) => {
         }
         return res;
       })
-      .catch(() => caches.match(req))
+      // Exact saved copy first; a page load then gets pageFallback. Other
+      // requests need an exact match.
+      .catch(() => caches.match(req).then((hit) => hit || (req.mode === "navigate" ? pageFallback(req) : undefined)))
   );
 });
+
+// An offline page load with no exact saved copy. First, the same page saved
+// under any query string, so listing.html?id=<any listing> is served from
+// the precached listing.html (the page reads the id itself) even if that
+// listing was never opened online. Then, for the live host's clean
+// addresses ("/", "/listings", "/listing?id=..."), the page saved under its
+// .html name.
+async function pageFallback(req) {
+  const sameAnyQuery = await caches.match(req, { ignoreSearch: true });
+  if (sameAnyQuery) return sameAnyQuery;
+  const { pathname } = new URL(req.url);
+  if (pathname === "/") return caches.match("index.html");
+  if (!pathname.split("/").pop().includes(".")) return caches.match(pathname.slice(1) + ".html");
+  return undefined;
+}
