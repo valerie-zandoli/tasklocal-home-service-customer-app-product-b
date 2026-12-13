@@ -5,7 +5,10 @@
 // Network-first with a cache fallback: always tries the network so data
 // stays fresh, and only serves a saved copy when that fails (no network,
 // or offline). A page load with no exact saved copy falls back to the same
-// page saved under any query string (see the fetch handler). Bump CACHE_NAME when the app shell's file list
+// page saved under any query string, or under its .html name (see
+// pageFallback). On the live host every page.html load is redirected, so
+// the saved .html copies refresh only when the worker reinstalls: change
+// this file (bump CACHE_NAME) on any deploy that changes an HTML page. Bump CACHE_NAME when the app shell's file list
 // below changes, so clients pick up the new set instead of serving a stale
 // mix of old and new files.
 const CACHE_NAME = "tasklocal-shell-v5";
@@ -98,14 +101,23 @@ self.addEventListener("fetch", (event) => {
         }
         return res;
       })
-      // Exact saved copy first. Failing that, a page load ignores its
-      // "?..." part, so listing.html?id=<any listing> is served from the
-      // precached listing.html (the page reads the id itself) even if that
-      // listing was never opened online. Other requests need an exact match.
-      .catch(() =>
-        caches
-          .match(req)
-          .then((hit) => hit || (req.mode === "navigate" ? caches.match(req, { ignoreSearch: true }) : undefined))
-      )
+      // Exact saved copy first; a page load then gets pageFallback. Other
+      // requests need an exact match.
+      .catch(() => caches.match(req).then((hit) => hit || (req.mode === "navigate" ? pageFallback(req) : undefined)))
   );
 });
+
+// An offline page load with no exact saved copy. First, the same page saved
+// under any query string, so listing.html?id=<any listing> is served from
+// the precached listing.html (the page reads the id itself) even if that
+// listing was never opened online. Then, for the live host's clean
+// addresses ("/", "/listings", "/listing?id=..."), the page saved under its
+// .html name.
+async function pageFallback(req) {
+  const sameAnyQuery = await caches.match(req, { ignoreSearch: true });
+  if (sameAnyQuery) return sameAnyQuery;
+  const { pathname } = new URL(req.url);
+  if (pathname === "/") return caches.match("index.html");
+  if (!pathname.split("/").pop().includes(".")) return caches.match(pathname.slice(1) + ".html");
+  return undefined;
+}
