@@ -82,6 +82,10 @@ self.addEventListener("fetch", (event) => {
         }
         return res;
       })
-      .catch(() => caches.match(req))
+      // A page load ignores its "?..." part when falling back, so
+      // listing.html?id=<any listing> is served from the precached
+      // listing.html (the page reads the id itself) even if that exact
+      // listing was never opened online. Other requests keep the exact match.
+      .catch(() => caches.match(req, { ignoreSearch: req.mode === "navigate" }))
   );
 });
