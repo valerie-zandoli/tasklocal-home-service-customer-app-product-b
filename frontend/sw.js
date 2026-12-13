@@ -7,7 +7,7 @@
 // network, or offline). Bump CACHE_NAME when the app shell's file list
 // below changes, so clients pick up the new set instead of serving a stale
 // mix of old and new files.
-const CACHE_NAME = "tasklocal-shell-v4";
+const CACHE_NAME = "tasklocal-shell-v5";
 
 const APP_SHELL = [
   "index.html",
@@ -16,7 +16,9 @@ const APP_SHELL = [
   "listings.html",
   "listing.html",
   "bookings.html",
-  "404.html",
+  // 404.html deliberately excluded: the live host (vercel.json) answers it
+  // with a 404 status, which failed the whole install from 2026-09-05 on,
+  // and the fetch handler below never serves it.
   "css/styles.css",
   "js/config.js",
   "js/register-sw.js",
@@ -47,9 +49,22 @@ const APP_SHELL = [
 ];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)));
+  event.waitUntil(caches.open(CACHE_NAME).then((cache) => Promise.all(APP_SHELL.map((path) => precache(cache, path)))));
   self.skipWaiting();
 });
+
+// The live host (vercel.json) redirects "page.html" to "page", and a page
+// load refuses a saved response marked as redirected. So each file is saved
+// under its own path as a fresh copy without that mark. As with
+// cache.addAll, the install still fails if any file cannot be fetched.
+async function precache(cache, path) {
+  const res = await fetch(path);
+  if (!res.ok) throw new Error(`Could not save ${path} for offline use (HTTP ${res.status})`);
+  const copy = res.redirected
+    ? new Response(await res.blob(), { status: res.status, statusText: res.statusText, headers: res.headers })
+    : res;
+  await cache.put(path, copy);
+}
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
