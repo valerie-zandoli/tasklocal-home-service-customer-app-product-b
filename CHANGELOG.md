@@ -2,6 +2,12 @@
 
 Milestone-level summary, not a commit-by-commit mirror — `git log` already is that. Grouped by working session; each entry names the theme, not every individual commit.
 
+## 2026-12-14 (later) — Three stale README lines corrected, and the empty-slot message spans the slot grid
+
+- README line 37 pointed to a pending-migration note, but the sign-up trigger was applied to the shared database on 2026-09-04.  Line 98 said Product C had not shared a repository, but line 26 links it.  Line 171 said `known-issues.test.mjs` holds a failing test, but it has held 0 tests since 2026-09-04.
+- Listing page:  when a listing has no open time slots, the message was squeezed into one 160px column of the slot grid.  It now spans the whole grid row (`frontend/css/styles.css`).  Checked on a local copy in demo mode (`lst_214104`):  178px wide before, the grid's full 920px after.  The service worker saves the new style file at the next online visit, so no cache-name change is needed.
+- Unit tests:  151 total, 150 pass, 1 skipped.
+
 ## 2026-12-14 — README:  a paused-checks note replaces the failing badge, and no payments
 
 - The Tests badge stayed red:  the last scheduled runs (2026-09-28 to 2026-09-30) failed just before every workflow was switched off on 2026-09-30.  A plain line now says the checks are off while the project is paused and gives the local unit-test result (151 total, 150 pass, 1 skipped).
