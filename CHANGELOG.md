@@ -2,6 +2,12 @@
 
 Milestone-level summary, not a commit-by-commit mirror — `git log` already is that. Grouped by working session; each entry names the theme, not every individual commit.
 
+## 2026-12-14 — README:  a paused-checks note replaces the failing badge, and no payments
+
+- The Tests badge stayed red:  the last scheduled runs (2026-09-28 to 2026-09-30) failed just before every workflow was switched off on 2026-09-30.  A plain line now says the checks are off while the project is paused and gives the local unit-test result (151 total, 150 pass, 1 skipped).
+- The Overview said that TaskLocal takes a commission on each booking, and Product B's line said that customers pay for services.  The app has no payment code, so the commission is now described as the business plan, and Product B's line says that customers book services.
+- Docs only:  the live site does not use these files, so nothing was deployed.
+
 ## 2026-12-13 — Offline support fixed and deployed to the live site, and every listing opens offline
 
 - On the live demo the service worker has not installed since 2026-09-05:  `vercel.json` redirects `404.html` to `/404`, which answers 404, and `cache.addAll` cancels the whole install when any file fails. Checked on the live site:  no service worker, 0 files saved. Before that date, the install saved every page as a redirected response (`page.html` → `page`), which a page load refuses. Now `404.html` is not saved, each file is saved without the redirect mark (headers kept), and the cache name is v5 (`frontend/sw.js`).
@@ -12,6 +18,7 @@ Milestone-level summary, not a commit-by-commit mirror — `git log` already is 
 - Unit tests:  151 total, 150 pass, 1 skipped.  All tiers:  205 (151 + 20 + 34).
 - Deployed by hand the same day from main (`1c3ea6c`, pull request #12) with `vercel pull`, `vercel build --prod` and `vercel deploy --prebuilt --prod`, because every GitHub Actions workflow is still off. Before deploying, every file in the build was compared with the live site; only `sw.js` and the new `js/sw.test.mjs` differed. No workflow, schedule or Dependabot setting was turned back on.
 - Checked on the live site after the deploy:  the service worker activated with all 31 files saved (0 before). With the browser's network blocked and nobody signed in, `/`, `/login`, `/listings`, `/listing?id=...`, `/listing.html?id=...`, `/bookings` and `/signup` all opened; pages that need a sign-in send you to the sign-in page, which also opens offline. Chrome's own install check (`Page.getInstallabilityErrors`) reported no errors, on desktop and on an emulated Android phone. Booking offline while signed in was tested only on the local server.
+- Update, 13:49 ET:  booking offline while signed in also passed on the live site, in a test window cut off from the internet:  a listing never opened before loaded, was booked, and appeared on My bookings, and its booked slot left the listing (demo mode; the booking stayed in that test window).
 
 ## 2026-12-08 — Live demo switched to demo mode while the project is paused
 
