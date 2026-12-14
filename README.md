@@ -7,7 +7,7 @@ Product B — the demand-side (customer) web and mobile application for TaskLoca
 **Live demo:** [tasklocal-home-service-customer-app.vercel.app](https://tasklocal-home-service-customer-app.vercel.app) — runs in **local demo mode** since 2026-12-08, because the team's shared Supabase project no longer answers. Log in with one of the four demo accounts on the login screen; bookings are kept in your own browser's `localStorage`. From late August to the end of September 2026 it ran against that shared project; "Current status" below records that period.
 
 ## Overview
-**Product B, Customer (demand) Web and Mobile Application for TaskLocal Home-Service** is the demand-side interface for TaskLocal, a two-sided local marketplace connecting independent home-service providers (house cleaning, Handy People services, moving help) with local customers who need that work done. TaskLocal takes a commission on each booking made through the platform.
+**Product B, Customer (demand) Web and Mobile Application for TaskLocal Home-Service** is the demand-side interface for TaskLocal, a two-sided local marketplace connecting independent home-service providers (house cleaning, Handy People services, moving help) with local customers who need that work done. In the business plan, TaskLocal would take a commission on each booking; this training project takes no payments.
 
 ## Target User
 This product is built for **busy local residents booking home services** — for example, a working professional or renter who needs to find, compare, and book a trustworthy provider for a one-off or recurring job (a deep apartment cleaning, a small repair, help moving) without cold-calling or texting multiple providers to compare price and availability.
@@ -22,7 +22,7 @@ Multi-language support — the ten citywide languages New York City recognizes (
 Product B is the primary, customer-facing entry point to the marketplace. It lets customers browse vetted provider listings, filter by service type, price, and availability, and securely book services. It works alongside the other three products in the team's suite as follows:
 
 * **Product A (Provider App):** Where independent service providers create listings and manage incoming bookings. [github.com/Joanalbayrak-111/Tasklocal-Provider-App](https://github.com/Joanalbayrak-111/Tasklocal-Provider-App)
-* **Product B (Customer App — This Repo):** Where customers discover, schedule, and pay for services.
+* **Product B (Customer App — This Repo):** Where customers discover, schedule, and book services.
 * **Product C (Matching Chatbot):** Helps customers describe custom jobs in their own words and matches them to relevant provider listings. [github.com/D-Stukes/taskLocal-chatbot](https://github.com/D-Stukes/taskLocal-chatbot)
 * **Product D (Trust & Safety Dashboard):** Lets the internal team monitor flagged listings and bookings and maintain quality control across the platform. [github.com/sarahgdykes-ux/TaskLocal-Trust-and-Safety-dashboard](https://github.com/sarahgdykes-ux/TaskLocal-Trust-and-Safety-dashboard)
 
