@@ -117,6 +117,10 @@ service, and I will hand it to Valerie to begin to demonstrate.
 - *What it does:* the demand-side web and mobile application where customers
   browse vetted listings, filter by service type, price, and availability,
   and securely book a time slot.
+- *Note added 14 December 2026:* the app filters listings by search text,
+  service type, and maximum hourly rate; it has no availability filter.  No
+  step vets providers, so "vetted" here and in the opening above describes
+  the plan, not the app.
 - *How it works:* customer logs in and browses and filters listings; picks a
   listing and an available time slot and submits a booking; the booking
   writes to the shared database with the price computed server-side and
