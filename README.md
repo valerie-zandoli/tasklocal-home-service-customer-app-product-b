@@ -19,7 +19,7 @@ This product is scoped to the New York City metro area only — for currency, fo
 Multi-language support — the ten citywide languages New York City recognizes (Spanish, Chinese, Russian, Bengali, Haitian Creole, Korean, Arabic, Urdu, French, and Polish) — was requested and reviewed by this product's creator, including what building it would actually require (moving every piece of visible text out of the code and into per-language files, right-to-left layout support for Arabic and Urdu, translation as an ongoing task rather than a one-time one, and coordination with Products A and C so a non-English-speaking customer's journey does not break partway through). Declined for now: at this project's present stage, the scope that would add was judged too large relative to the benefit.
 
 ## Role in the Four-Product Suite
-Product B is the primary, customer-facing entry point to the marketplace. It lets customers browse vetted provider listings, filter by service type, price, and availability, and securely book services. It works alongside the other three products in the team's suite as follows:
+Product B is the primary, customer-facing entry point to the marketplace. It lets customers browse provider listings, search them, filter by service type and price, and securely book services. It works alongside the other three products in the team's suite as follows:
 
 * **Product A (Provider App):** Where independent service providers create listings and manage incoming bookings. [github.com/Joanalbayrak-111/Tasklocal-Provider-App](https://github.com/Joanalbayrak-111/Tasklocal-Provider-App)
 * **Product B (Customer App — This Repo):** Where customers discover, schedule, and book services.
