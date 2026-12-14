@@ -247,6 +247,8 @@ Added retroactively (2026-09-03, after the demo) so "did the demo succeed" has a
 
 Two of five criteria remained open at demo time. Recorded honestly rather than rounded up, since the value of a "definition of done" is knowing which items didn't close, not just declaring victory.
 
+*Note added 14 December 2026:* the second item above is ticked, but "Current integration status" records that Product C's live site still ran the old build, and that no one confirmed a Trust & Safety user could sign in and read data in Product D.  So the second item was also open at demo time:  three of five criteria remained open, not two.
+
 ## Open items before the demo
 
 - **Get Product C's merged fix actually deployed** — the PR is merged on
