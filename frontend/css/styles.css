@@ -388,6 +388,11 @@ button.primary:disabled {
   gap: 0.5rem;
   margin: 0.75rem 0 1.25rem;
 }
+/* The "no open time slots" message spans the whole grid row, instead of
+   being squeezed into one 160px slot cell. */
+.slot-grid .empty-state {
+  grid-column: 1 / -1;
+}
 .slot-btn {
   padding: 0.55rem;
   border: 1px solid var(--border);
