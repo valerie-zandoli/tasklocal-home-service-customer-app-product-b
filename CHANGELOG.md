@@ -2,6 +2,13 @@
 
 Milestone-level summary, not a commit-by-commit mirror — `git log` already is that. Grouped by working session; each entry names the theme, not every individual commit.
 
+## 2026-12-14 (fourth) — README filters line, dated workflow lines, and the presentation record
+
+- README line 22 said customers can browse vetted listings and filter by availability; the Browse page has Search, Service type, and Max hourly rate only, and nothing vets providers.  It now describes the filters the app has.
+- Four README lines (45, 76, 103, 179) described workflows that have been switched off since 2026-09-30 as if they still run; each now says so.  The accessibility tests still run with the unit tests.
+- PRESENTATION.md now says that "today" and "live" mean the demo days, because the shared database was found no longer answering on 2026-12-08, and its pointer to the Architecture section names the README.
+- Docs only:  nothing was deployed.
+
 ## 2026-12-14 (third) — README brought up to date with the paused project
 
 - Three lines no longer described the project:  line 29 said the four products share a live database and called PRESENTATION.md the current status; line 97 said listings load without a page size (they load 24 at a time since 2026-09-03); line 101 said the CI deploy job is the only path to production (updates go out by hand since the pause).
@@ -14,6 +21,7 @@ Milestone-level summary, not a commit-by-commit mirror — `git log` already is 
 - README line 37 pointed to a pending-migration note, but the sign-up trigger was applied to the shared database on 2026-09-04.  Line 98 said Product C had not shared a repository, but line 26 links it.  Line 171 said `known-issues.test.mjs` holds a failing test, but it has held 0 tests since 2026-09-04.
 - Listing page:  when a listing has no open time slots, the message was squeezed into one 160px column of the slot grid.  It now spans the whole grid row (`frontend/css/styles.css`).  Checked on a local copy in demo mode (`lst_214104`):  178px wide before, the grid's full 920px after.  The service worker saves the new style file at the next online visit, so no cache-name change is needed.
 - Unit tests:  151 total, 150 pass, 1 skipped.
+- Deployed by hand at 01:48 ET from main (`afbdcae`, pull request #15); before deploying, all 79 built files were compared with the live site, and only `css/styles.css` differed.  Offline booking re-tested on the live site the same minute and passed; the three offline screenshots of 14 December come from that run.
 
 ## 2026-12-14 — README:  a paused-checks note replaces the failing badge, and no payments
 
