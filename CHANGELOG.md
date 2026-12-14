@@ -2,6 +2,12 @@
 
 Milestone-level summary, not a commit-by-commit mirror — `git log` already is that. Grouped by working session; each entry names the theme, not every individual commit.
 
+## 2026-12-14 (sixth) — One README date made consistent, and one heading updated
+
+- README line 92 (changed earlier today) said the app used the shared database until 2026-12-08; lines 7, 29, and 48 say until the end of September 2026.  Line 92 now matches them; 2026-12-08 is when the database was found no longer answering.
+- The heading of "2. Set up the real backend (Supabase)" no longer says "not needed for the current presentation."
+- Docs only:  nothing was deployed.
+
 ## 2026-12-14 (fifth) — Last present-tense README lines dated, and a note on the demo script's filters
 
 - README line 92 said sign-up sends confirmation emails; that was true while the app used the shared database, and demo mode sends none.  Lines 102, 103, and 181 described a smoke test, a deployment on every push, and a weekly performance check, all switched off since 2026-09-30; each now says so.
