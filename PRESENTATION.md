@@ -49,6 +49,11 @@ that same booking live) and steps 1–2 (the chatbot matching against real
 listings) aren't confirmed live yet — see "Current integration status"
 below for exactly what's still missing on each.
 
+*Note added 14 December 2026:* "immediately visible to D" above describes
+what the shared tables should allow; it was not tested.  The "Staged
+example" below and the "Definition of done" record that no one confirmed,
+before the demo, that a Trust & Safety user could see a booking made in B.
+
 ## Staged example for the demo
 
 The one persistent thread to carry across all four screens (see the "one
