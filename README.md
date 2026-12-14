@@ -1,6 +1,6 @@
 # TaskLocal | Customer Booking
 
-[![Tests](https://github.com/valerie-zandoli/tasklocal-home-service-customer-app-product-b/actions/workflows/test.yml/badge.svg)](https://github.com/valerie-zandoli/tasklocal-home-service-customer-app-product-b/actions/workflows/test.yml)
+Automatic checks are switched off while the project is paused (since 30 September 2026).  Of the 151 unit tests, 150 pass on a Mac and 1 is skipped (14 December 2026).
 
 Product B — the demand-side (customer) web and mobile application for TaskLocal Home-Service. Renamed to match the "TaskLocal | X" naming already used by Product A ("TaskLocal | Provider workspace") and Product D ("TaskLocal | Trust & Safety"), found during a brand audit across all four products.
 
