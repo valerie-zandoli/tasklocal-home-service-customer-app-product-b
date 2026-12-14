@@ -2,6 +2,12 @@
 
 Milestone-level summary, not a commit-by-commit mirror — `git log` already is that. Grouped by working session; each entry names the theme, not every individual commit.
 
+## 2026-12-14 (seventh) — Two overstatements in the demo record, each given a dated note
+
+- PRESENTATION.md said, as fact, that a booking made in B is "immediately visible to D"; the same file's Staged example and Definition of done say no one confirmed that before the demo.  A dated note now says so.
+- The Definition of done ticks "All four products' live deployments are reachable and loading real data," but the same file records that Product C still ran the old build and that no one confirmed Product D could read data.  A dated note now says three of five criteria stayed open, not two.
+- Docs only:  nothing was deployed.
+
 ## 2026-12-14 (sixth) — One README date made consistent, and one heading updated
 
 - README line 92 (changed earlier today) said the app used the shared database until 2026-12-08; lines 7, 29, and 48 say until the end of September 2026.  Line 92 now matches them; 2026-12-08 is when the database was found no longer answering.

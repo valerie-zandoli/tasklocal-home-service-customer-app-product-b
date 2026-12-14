@@ -49,6 +49,11 @@ that same booking live) and steps 1–2 (the chatbot matching against real
 listings) aren't confirmed live yet — see "Current integration status"
 below for exactly what's still missing on each.
 
+*Note added 14 December 2026:* "immediately visible to D" above describes
+what the shared tables should allow; it was not tested.  The "Staged
+example" below and the "Definition of done" record that no one confirmed,
+before the demo, that a Trust & Safety user could see a booking made in B.
+
 ## Staged example for the demo
 
 The one persistent thread to carry across all four screens (see the "one
@@ -241,6 +246,8 @@ Added retroactively (2026-09-03, after the demo) so "did the demo succeed" has a
 - [ ] A unified visual identity across all four screens — explicitly not reached; recorded as an open item, not silently dropped.
 
 Two of five criteria remained open at demo time. Recorded honestly rather than rounded up, since the value of a "definition of done" is knowing which items didn't close, not just declaring victory.
+
+*Note added 14 December 2026:* the second item above is ticked, but "Current integration status" records that Product C's live site still ran the old build, and that no one confirmed a Trust & Safety user could sign in and read data in Product D.  So the second item was also open at demo time:  three of five criteria remained open, not two.
 
 ## Open items before the demo
 
