@@ -2,6 +2,13 @@
 
 Milestone-level summary, not a commit-by-commit mirror — `git log` already is that. Grouped by working session; each entry names the theme, not every individual commit.
 
+## 2026-12-14 (third) — README brought up to date with the paused project
+
+- Three lines no longer described the project:  line 29 said the four products share a live database and called PRESENTATION.md the current status; line 97 said listings load without a page size (they load 24 at a time since 2026-09-03); line 101 said the CI deploy job is the only path to production (updates go out by hand since the pause).
+- Four small slips:  Section 4 now says that only Tier 1 can run while the shared database no longer answers; line 52 counts 42 bookings, not 42 listing IDs; line 38 points below, not above; line 177 describes the visual screenshots correctly.
+- The repository's About line now describes the project.
+- Docs only:  the live site does not use these files, so nothing was deployed.
+
 ## 2026-12-14 (later) — Three stale README lines corrected, and the empty-slot message spans the slot grid
 
 - README line 37 pointed to a pending-migration note, but the sign-up trigger was applied to the shared database on 2026-09-04.  Line 98 said Product C had not shared a repository, but line 26 links it.  Line 171 said `known-issues.test.mjs` holds a failing test, but it has held 0 tests since 2026-09-04.
