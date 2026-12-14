@@ -19,7 +19,8 @@ applies to all four products, not just this one.
 **27 August 2026** (the project's overall conclusion was 30 August 2026, leaving
 a few days' buffer to react to anything the demo surfaced). Both dates are now
 in the past — this doc is kept as the run-of-show record, not a forward-looking
-plan.
+plan.  The shared database no longer answers (found on 8 December 2026), so
+"today" and "live" below mean 26 to 27 August 2026.
 
 ## The customer journey the demo should walk through
 
@@ -204,8 +205,7 @@ helped make a stranger safer to hire.
   not just merged. Listing creation and bookings remain local mock data by
   design (the RLS/real-auth gap already documented).
 - **Product B (Customer App):** connected and verified end-to-end against
-  the real database — see "Current status" in the Architecture section
-  above.
+  the real database — see "Current status" in the README's Architecture section.
 - **Product C (Matching Chatbot):** PR #1 (server-side proxy for Claude
   calls + live reads from `listings`) is **merged on GitHub**, but **not
   actually live yet** — checked the deployed JS bundle directly at
