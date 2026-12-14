@@ -2,6 +2,12 @@
 
 Milestone-level summary, not a commit-by-commit mirror — `git log` already is that. Grouped by working session; each entry names the theme, not every individual commit.
 
+## 2026-12-14 (fifth) — Last present-tense README lines dated, and a note on the demo script's filters
+
+- README line 92 said sign-up sends confirmation emails; that was true while the app used the shared database, and demo mode sends none.  Lines 102, 103, and 181 described a smoke test, a deployment on every push, and a weekly performance check, all switched off since 2026-09-30; each now says so.
+- PRESENTATION.md:  the demo script stays as the record of what was said, with a dated note that the app filters by search text, service type, and maximum hourly rate only, and that no step vets providers.
+- Docs only:  nothing was deployed.
+
 ## 2026-12-14 (fourth) — README filters line, dated workflow lines, and the presentation record
 
 - README line 22 said customers can browse vetted listings and filter by availability; the Browse page has Search, Service type, and Max hourly rate only, and nothing vets providers.  It now describes the filters the app has.
