@@ -2,6 +2,12 @@
 
 Milestone-level summary, not a commit-by-commit mirror — `git log` already is that. Grouped by working session; each entry names the theme, not every individual commit.
 
+## 2026-12-14 (tenth) — Eight README lines made accurate
+
+- Four corrections:  line 7 no longer says the team paused on 30 September 2026 (work paused in late September; 30 September is when the checks were switched off); line 146 no longer says the hand deploy used the deploy job's steps; line 44 names https://esm.sh in the Content-Security-Policy; line 48 no longer says the old tables had no RLS policies.
+- Four clarifications:  line 36 says "based on" the team's schema; lines 48 and 92 say the app was "set to use" the shared database until 2026-12-08, with sign-up emails from 2026-09-04; line 5 says "after a brand audit."
+- Docs only:  nothing was deployed.
+
 ## 2026-12-14 (ninth) — Four README lines in the right tense and clearer
 
 - Line 43 now says the 404 page stopped the offline helper from installing from 2026-09-05 until the fix went live on 2026-12-13; line 45 says the switched-off live-database schedule "ran."
