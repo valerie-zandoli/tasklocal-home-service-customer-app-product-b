@@ -2,6 +2,12 @@
 
 Milestone-level summary, not a commit-by-commit mirror — `git log` already is that. Grouped by working session; each entry names the theme, not every individual commit.
 
+## 2026-12-14 (eighth) — README dates follow the app's settings history
+
+- Lines 7, 29, 48, and 92 said the app used the shared database until the end of September 2026; the app's settings file pointed at it until 2026-12-08.  They now say late August 2026 to 2026-12-08, and line 7 notes the 30 September pause.  Lines 58 and 156 now say the database was found offline on 2026-12-08.
+- Line 7 says "has run" and names mock mode; line 25 names this product "Customer Booking."
+- Docs only:  nothing was deployed.
+
 ## 2026-12-14 (seventh) — Two overstatements in the demo record, each given a dated note
 
 - PRESENTATION.md said, as fact, that a booking made in B is "immediately visible to D"; the same file's Staged example and Definition of done say no one confirmed that before the demo.  A dated note now says so.
