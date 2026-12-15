@@ -2,6 +2,12 @@
 
 Milestone-level summary, not a commit-by-commit mirror — `git log` already is that. Grouped by working session; each entry names the theme, not every individual commit.
 
+## 2026-12-14 (ninth) — Four README lines in the right tense and clearer
+
+- Line 43 now says the 404 page stopped the offline helper from installing from 2026-09-05 until the fix went live on 2026-12-13; line 45 says the switched-off live-database schedule "ran."
+- Line 7 says the team paused its work on TaskLocal, not "the project," which in Supabase terms means the database; line 92's last two sentences are swapped so that "that error" points at the email rate limit.
+- Docs only:  nothing was deployed.
+
 ## 2026-12-14 (eighth) — README dates follow the app's settings history
 
 - Lines 7, 29, 48, and 92 said the app used the shared database until the end of September 2026; the app's settings file pointed at it until 2026-12-08.  They now say late August 2026 to 2026-12-08, and line 7 notes the 30 September pause.  Lines 58 and 156 now say the database was found offline on 2026-12-08.
