@@ -2,6 +2,12 @@
 
 Milestone-level summary, not a commit-by-commit mirror — `git log` already is that. Grouped by working session; each entry names the theme, not every individual commit.
 
+## 2026-12-17 — README test tiers, dependencies, and two clearer lines
+
+- Line 156:  Tier 2 can no longer run, but Tier 3 runs against the sample data (30 of 34 passed on 2026-12-14); Tier 1 still runs.  Line 38:  jsdom is one of three test-only dependencies, not the only one.
+- Line 44 says the headers are not read when the app runs on your own computer; line 38 lists page-signup.js among the tested page modules.
+- Docs only:  nothing was deployed.
+
 ## 2026-12-14 (tenth) — Eight README lines made accurate
 
 - Four corrections:  line 7 no longer says the team paused on 30 September 2026 (work paused in late September; 30 September is when the checks were switched off); line 146 no longer says the hand deploy used the deploy job's steps; line 44 names https://esm.sh in the Content-Security-Policy; line 48 no longer says the old tables had no RLS policies.
